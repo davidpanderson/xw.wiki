@@ -1,8 +1,3 @@
-# XW: fill generalized crossword grids
-
-Given a crossword puzzle grid and a word list,
-XW finds all the ways the grid can be filled with words from the list.
-
 ## Generalized grids
 
 In our terminology, 'grid' is a set of 'slots',
@@ -12,10 +7,10 @@ in which case the two cells must contain the same letter.
 
 This structure can represent
 * conventional 2D grids (black-square, barrier style, etc.)
+* grids on tori or Klein bottles
 * 'Split Decisions' puzzles,
 occasionally featured in the NYT Sunday Magazine,
 where pairs of slots share leading and trailing letters.
-* grids on tori or Klein bottles
 * other planar and non-planar forms.
 
 In the current version of XW, a cell can be shared by at most 2 slots,
@@ -24,12 +19,15 @@ Removing this limitation wouldn't be hard; let me know if you want this.
 
 XW provides several ways to describe grids, which are detailed below.
 
-## Example
-
 XW is written in C++.
 As distributed, it runs on Unix-like systems with g++ and make.
 Download the source code and type `make` in the `src` director.
 You may have to install the `ncurses` library first.
+
+By default, XW doesn't use words twice.
+To remove this restriction, set `#define NO_DUPS 0` in `xw.h`.
+
+## Example
 
 Let's do the example grid from
 [here](https://www.nytimes.com/2018/05/11/crosswords/how-to-make-crossword-puzzle-grid.html).
