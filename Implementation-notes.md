@@ -52,8 +52,7 @@ struct PATTERN_CACHE {
 PATTERN_CACHE pattern_cache[MAX_LEN];
 ```
 
-## Grid representation.
-
+## Grid representation
 
 A `SLOT` represents a slot.
 It has a length N, and cells with positions 0 .. N-1.
@@ -81,14 +80,15 @@ struct GRID {
 
 ## Grid fill: data structures
 
-As we fill the grid, we maintain a stack of slots that are filled.
+As we fill the grid, we maintain a stack of slots that are filled
+(all cells contain a letter).
 
 For each slot we maintain
 
 * A pattern `filled_pattern`.
 For filled slots, this is the crossing letters
 from filled slots that are lower on the stack.
-For unfilled slots it's the crossing letters from filled slots.
+For unfilled slots it's the crossing letters from all the filled slots.
 
 * `compatible_words`, an `ILIST` of words that match the filled pattern.
 This list is always non-empty.
