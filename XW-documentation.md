@@ -218,15 +218,15 @@ a type-specific executable (e.g. `black_square` and `barrier`).
 
 The main program takes the following command-line arguments:
 
-`--word_list <filename>'
+`--word_list \<filename>`
 
 Use the word list contained in the given file.  Default `words`.
 
-`--veto_file <filename>`
+`--veto_file \<filename>`
 
 Use the given file of vetoed words (see below).  Default `vetoed_words`.
 
-`--grid_file <filename>`
+`--grid_file \<filename>`
 
 Use the given grid description file
 (optional; grid modules might not use description files).
