@@ -335,6 +335,8 @@ to grids on different 2-manifolds:
 
 `wrap_row + twist_row + wrap_col + twist_col`: Projective plane
 
+Note: lines beginning with # are ignored.
+
 ## Barrier grids
 
 A 'barrier grid' is a 2D array in which
