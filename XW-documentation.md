@@ -27,6 +27,20 @@ You may have to install the `ncurses` library first.
 By default, XW doesn't use words twice.
 To remove this restriction, set `#define NO_DUPS 0` in `xw.h`.
 
+## Other grid filling programs
+
+Crossword Compiler: https://www.crossword-compiler.com/
+
+For Windows.
+Costs money, but has a free trial.
+Feature-rich.
+Handles many planar grid types.
+
+CrossFire: https://beekeeperlabs.com/crossfire/
+
+Like Crossword Compiler but older and with fewer features.
+Handles only black-square grids.
+
 ## Example
 
 Let's do the example grid from
@@ -283,7 +297,7 @@ indicating word boundaries.
 These are used for traditional crosswords
 (e.g. NYT puzzles) and some cryptics (e.g. Out of Left Field).
 Examples of various sizes are here:
-https://crosswordgrids.com/links.html
+https://crosswordgrids.com
 
 The above examples show the basic file format
 used by XW to represent black-square grids.
