@@ -6,7 +6,7 @@ A 'cell' (letter space) in one slot can be 'linked' to a cell in another slot,
 in which case the two cells must contain the same letter.
 
 This structure can represent
-* conventional 2D grids (black-square, barrier style, etc.)
+* conventional 2D grids (black-square, bar, etc.)
 * grids on tori or Klein bottles
 * 'Split Decisions' puzzles,
 occasionally featured in the NYT Sunday Magazine,
@@ -224,11 +224,11 @@ and the grid-filling logic.
 and b) print a formatted representation of a partially or fully filled grid.
 XW comes with modules for two grid types:
 generalized black-square grids (`black_square.cpp`)
-and generalized barrier grids (`barrier.cpp`).
+and generalized bar grids (`bar.cpp`).
 You can write modules for other types; see below.
 
 Link the main program to a grid module to produce 
-a type-specific executable (e.g. `black_square` and `barrier`).
+a type-specific executable (e.g. `black_square` and `bar`).
 
 The main program takes the following command-line arguments:
 
@@ -294,18 +294,28 @@ from the current solution.
 The above examples are 'black square' grids.
 These are 2D arrays in which some cells are black,
 indicating word boundaries.
-These are used for traditional crosswords
-(e.g. NYT puzzles) and some cryptics (e.g. Out of Left Field).
-Examples of various sizes are here:
-https://crosswordgrids.com
-
 The above examples show the basic file format
 used by XW to represent black-square grids.
 
-By convention, black-square grids have no unchecked cells
-and no slots shorter than 3 letters.
-XW doesn't enforce these conventions.
-Unchecked cells are not treated as 1-letter slots.
+There are two common types of black square grids:
+
+* Traditional crosswords (e.g. NYT puzzles).
+These have no unchecked cells.
+Examples of various sizes are here:
+https://crosswordgrids.com
+
+* Cryptics (e.g. Out of Left Field).
+Unchecked slots are allowed.
+
+XW handles both types.
+
+In both types there are (by convention) no slots shorter than 3 letters.
+XW treats 2-cell slots as words,
+but unchecked cells are not treated as 1-letter slots.
+
+Grid files can contain comments,
+e.g. indicating the source of the grid.
+Lines starting with `#` are treated as comments and ignored.
 
 The grid options (one per line, at the start of the file) are:
 
@@ -351,18 +361,18 @@ to grids on different 2-manifolds:
 
 Note: lines beginning with # are ignored.
 
-## Barrier grids
+## Bar grids
 
-A 'barrier grid' is a 2D array in which
+A 'bar grid' is a 2D array in which
 
 * Every cell has a letter (no black squares)
-* Barriers between adjacent cells (represented by thick lines)
+* Bars between adjacent cells (represented by thick lines)
 indicate word boundaries.
 
 This format is used in some cryptic puzzles,
 e.g.  puzzles from The Atlantic by Emily Cox and Henry Rathvon.
 
-A barrier grids is represented by a file of the form:
+A bar grid is represented by a file of the form:
 ```
 -------------------------
 |. . . .|. . . . . . . .|
@@ -376,19 +386,20 @@ A barrier grids is represented by a file of the form:
 ```
 where
 
-* `-` represents a horizontal barrier
-* `|` represents a vertical barrier
+* `-` represents a horizontal bar
+* `|` represents a vertical bar
 * `.` represents a cell
 * A lower-case alpha character represents a preset cell
 
-Unlike black-square grids, you must specify barriers
+Unlike black-square grids, you must specify bars
 on the outer edges of the grid.
 
-Barrier grids can have the same options
+Bar grids can have the same options
 (`mirror` etc.) as black-square grids.
 If you specify `row_wrap`, a slot wraps around
-if the rightmost cell has no right barrier and the
-corresponding leftmost cell has no left barrier.
+if the rightmost cell has no bar on the right and the
+corresponding leftmost cell has no bar on the left.
+Similar for `col_wrap`.
 
 ## Arbitrary grids
 
